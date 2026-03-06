@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap');
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e4c97a;
+  --gold-dark: #a07828;
+  --bg: #080808;
+  --bg2: #0c0c0c;
+  --card: #141414;
+  --border: #1c1c1c;
+  --text: #f0f0f0;
+  --muted: #555;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Layout */
+.configurator-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+.configurator-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+.viewer-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+/* Gold gradient text utility */
+.text-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e4c97a 50%, #a07828 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Pulse animation */
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 4px rgba(201,168,76,0); }
+}
+
+/* Spin */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Price flash */
+@keyframes flashPulse {
+  0% { filter: brightness(2); }
+  100% { filter: brightness(1); }
+}
+
+/* View button hover */
+button:focus { outline: none; }
+
+/* Smooth image transitions */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Car viewer */
+.car-viewer-container {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
